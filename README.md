@@ -30,8 +30,18 @@ Aplikasi web untuk mengelola profil karakter, daftar karakter alternatif, dan ri
 npm install
 ```
 
+### Configure Environment
+Salin `.env.example` ke `.env`, lalu isi `ADMIN_PIN` (wajib diisi agar backend bisa berjalan):
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
+
+# Linux / macOS / Git Bash
+cp .env.example .env
+```
+
 ### Run Locally (Development)
-Buka dua terminal (atau jalankan `start_dev.bat` di Windows):
+Buka dua terminal (pastikan `ADMIN_PIN` sudah diset di environment atau jalankan dengan `node --env-file=.env server.js` pada Node.js 20.6+):
 
 ```bash
 # Terminal 1 — Backend API (default port 3001)

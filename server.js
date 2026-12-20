@@ -10,6 +10,12 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const ADMIN_PIN = process.env.ADMIN_PIN;
+
+if (!ADMIN_PIN) {
+  console.error('❌ ERROR: Environment variable ADMIN_PIN wajib diisi sebelum menjalankan server.');
+  process.exit(1);
+}
 const DB_PATH = path.join(__dirname, 'db.json');
 
 // Token admin yang aktif (in-memory, reset saat server restart)
@@ -94,7 +100,7 @@ app.use(express.static(path.join(__dirname, 'dist')));
 // POST /api/auth — login admin dengan PIN
 app.post('/api/auth', (req, res) => {
   const { pin } = req.body;
-  const ADMIN_PIN = process.env.ADMIN_PIN || '12345678';
+  // Menggunakan ADMIN_PIN dari process.env yang divalidasi saat startup
   if (!pin || pin !== ADMIN_PIN) {
     return res.status(401).json({ error: 'PIN salah.' });
   }
